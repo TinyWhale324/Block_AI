@@ -1,0 +1,21 @@
+{
+    "name": "AI Content Blocker",
+    "description": "Filters out AI-generated content from your feeds.",
+    "version": "1.0",
+    "manifest_version": 3,
+    "permissions": [
+        "storage"
+    ],
+    "action": {
+        "default_popup": "hello.html",
+        "default_icon": "icon.png"
+    },
+    "content_scripts": [
+        {
+            "matches": ["*://*.youtube.com/*"],
+            "css": ["content.css"],
+            "js": ["content.js"],
+            "run_at": "document_start"
+        }
+    ]
+}
